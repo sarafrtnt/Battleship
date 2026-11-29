@@ -1,0 +1,57 @@
+
+### Health check
+GET http://localhost:3001/api/health
+
+### Public statistics
+GET http://localhost:3001/api/stats
+
+### Anonymous casual game
+POST http://localhost:3001/api/games/casual
+Content-Type: application/json
+
+{
+  "difficulty": "easy"
+}
+
+### Login as Player One
+# With VS Code REST Client, cookies returned by this request can be reused manually
+# for the private APIs below.
+POST http://localhost:3001/api/sessions
+Content-Type: application/json
+
+{
+  "username": "player1@example.com",
+  "password": "password"
+}
+
+### Current session
+GET http://localhost:3001/api/sessions/current
+
+### Create tournament
+POST http://localhost:3001/api/tournaments
+Content-Type: application/json
+
+{
+  "difficulty": "easy"
+}
+
+### Join tournament
+POST http://localhost:3001/api/tournaments/join
+Content-Type: application/json
+
+{
+  "code": "SEED01"
+}
+
+### Fire shot on an active game
+# Replace 1 with the active game id returned by create/join/casual.
+POST http://localhost:3001/api/games/1/shots
+Content-Type: application/json
+
+{
+  "row": 0,
+  "col": 0
+}
+
+### Logout
+DELETE http://localhost:3001/api/sessions/current
